@@ -1,0 +1,22 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  finalizers:
+  - finalizer.keda.sh
+  generation: 2
+  labels:
+    deploymentName: selenium-node-chrome
+    scaledobject.keda.sh/name: selenium-chrome-scaledobject
+  name: selenium-chrome-scaledobject
+  namespace: default
+spec:
+  maxReplicaCount: 40
+  minReplicaCount: 0
+  pollingInterval: 1
+  scaleTargetRef:
+    name: selenium-node-chrome
+  triggers:
+  - metadata:
+      browserName: chrome
+      url: http://selenium-hub.default:4444/graphql
+    type: selenium-grid

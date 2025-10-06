@@ -1,0 +1,22 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: selenium-parallel-job
+  namespace: default
+spec:
+  parallelism: 5
+  completions: 5  
+  template:
+    spec:
+      containers:
+      - name: publisher
+        image: antmedia/tools:selenium
+        command: ["python", "/app/publisher.py", "headless"]
+        env:
+        - name: SELENIUM_HUB_URL
+          value: "http://selenium-hub:4444"
+        - name: PUBLISHERS_PER_POD
+          value: "10"
+        - name: LIVE_URL
+          value: "https://ovh36.antmedia.io:5443/live/"
+      restartPolicy: Never
