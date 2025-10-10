@@ -1,4 +1,0 @@
-kubectl create -f https://raw.githubusercontent.com/kubernetes/examples/refs/heads/master/_archived/selenium/selenium-hub-svc.yaml
-kubectl create -f https://raw.githubusercontent.com/kubernetes/examples/refs/heads/master/_archived/selenium/selenium-node-chrome-deployment.yaml
-
-kubectl create -f  ~/Downloads/keda-2.17.2.yaml
